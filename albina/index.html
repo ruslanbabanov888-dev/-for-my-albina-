@@ -55,8 +55,8 @@ footer{text-align:center;color:#aa9fcf;font:12px system-ui,sans-serif;padding:15
 <section class="panel" id="p2">
  <div class="kicker">глава вторая · три ключа</div><div class="ornament">🗝️</div><h2>Найди три ключа</h2>
  <p>У каждого ключа есть маленькая подсказка. Выбери то, что, по-твоему, лучше всего открывает дверь к счастью.</p>
- <div class="card"><p><b>Что делает обычный день особенным?</b></p>
- <div class="choices"><button onclick="answer(0)">Тёплые объятия</button><button onclick="answer(1)">Большие подарки</button><button onclick="answer(2)">Идеальные планы</button></div><div id="feedback" aria-live="polite"></div></div>
+ <div class="card"><p class="small" id="question-count">Ключ 1 из 3</p><p><b id="question-title">Что делает обычный день особенным?</b></p>
+ <div class="choices" id="answer-choices"><button onclick="answer(0)">Тёплые объятия</button><button onclick="answer(1)">Большие подарки</button><button onclick="answer(2)">Идеальные планы</button></div><div id="feedback" aria-live="polite"></div></div>
  <div class="progress"><i id="d0"></i><i id="d1"></i><i id="d2"></i></div><button id="next2" hidden onclick="go(3)">Дверь открыта ✨</button>
 </section>
 <section class="panel" id="p3">
@@ -86,7 +86,7 @@ footer{text-align:center;color:#aa9fcf;font:12px system-ui,sans-serif;padding:15
  <div class="ornament">✦ ∞ ✦</div><p class="small" id="finalnote">Эта маленькая вселенная создана для тебя.</p>
  <button onclick="celebrate()">Устроить звёздный дождь ✨</button><button onclick="go(0)">Начать сказку сначала</button>
 </section>
-<footer>С любовью создано специально для Альбины · 30 декабря 2026</footer>
+<footer>Маленькая вселенная, созданная с любовью специально для Альбины</footer>
 </main>
 <script>
 const sky=document.getElementById('sky');
@@ -94,8 +94,21 @@ for(let i=0;i<95;i++){const s=document.createElement('span');s.className='star';
 function go(n){document.querySelectorAll('.panel').forEach((p,i)=>p.classList.toggle('active',i===n));window.scrollTo({top:0,behavior:'smooth'});sparkles(12)}
 function sparkles(count){for(let i=0;i<count;i++){const e=document.createElement('span');e.className='spark';e.textContent=['✦','✨','♡','✧'][Math.floor(Math.random()*4)];e.style.left=10+Math.random()*80+'vw';e.style.top=45+Math.random()*40+'vh';document.body.appendChild(e);setTimeout(()=>e.remove(),1600)}}
 function wish(){document.getElementById('wishnote').textContent='Звезда услышала твоё желание. Береги его — пусть оно найдёт дорогу к тебе. ✨';document.getElementById('next1').hidden=false;sparkles(35)}
+const riddles=[
+ {q:'Что делает обычный день особенным?',a:['Тёплые объятия','Большие подарки','Идеальные планы'],good:0,reply:'Первый ключ — нежность. Самое важное часто живёт в простых объятиях. ❤️'},
+ {q:'Что превращает дом в место, куда хочется возвращаться?',a:['Дорогая мебель','Любовь и забота','Идеальный порядок'],good:1,reply:'Второй ключ — забота. Именно она наполняет дом теплом. 🏡'},
+ {q:'Что хочется пожелать человеку, которого любишь?',a:['Всегда быть идеальной','Никогда не ошибаться','Быть счастливой и любимой'],good:2,reply:'Третий ключ — счастье. Пусть его в твоей жизни будет без края. ✨'}
+];
 let keys=0;
-function answer(n){const f=document.getElementById('feedback');if(n===0){keys++;f.textContent=keys<3?'Ключ найден! Тепло всегда начинается с близости. ❤️':'Все три ключа найдены!';document.getElementById('d'+(keys-1)).classList.add('done');if(keys>=3){document.getElementById('next2').hidden=false;sparkles(28)}}else{f.textContent='Попробуй ещё раз. Самое ценное часто совсем не вещь. 💫'}}
+function answer(n){
+ const f=document.getElementById('feedback'),q=riddles[keys];
+ if(n!==q.good){f.textContent='Подумай ещё немного — здесь спрятан самый тёплый ответ. 💫';return}
+ document.getElementById('d'+keys).classList.add('done');f.textContent=q.reply;keys++;
+ if(keys===3){document.getElementById('question-count').textContent='Все три ключа найдены';document.getElementById('question-title').textContent='Ты открыла дверь к маленькому чуду!';document.getElementById('answer-choices').innerHTML='<span class="small">Нежность · забота · счастье</span>';document.getElementById('next2').hidden=false;sparkles(35);return}
+ document.getElementById('question-count').textContent='Ключ '+(keys+1)+' из 3';
+ document.getElementById('question-title').textContent=riddles[keys].q;
+ document.getElementById('answer-choices').innerHTML=riddles[keys].a.map((v,i)=>'<button onclick="answer('+i+')">'+v+'</button>').join('');
+}
 function celebrate(){sparkles(100);document.getElementById('finalnote').textContent='Сотни звёзд — и каждая сегодня светит для тебя! ❤️'}
 </script>
 </body></html>
