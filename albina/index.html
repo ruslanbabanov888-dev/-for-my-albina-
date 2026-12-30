@@ -1,127 +1,38 @@
 <!doctype html>
-<html lang="ru">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#100d2b">
-<title>Для Альбины — маленькое волшебство</title>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#211735">
+<title>Мамино волшебство — для Альбины</title><meta name="description" content="Маленькая сказка о большой любви. С днём рождения, Альбина!">
 <style>
-:root{color-scheme:dark;--night:#100d2b;--gold:#f4d99a;--lav:#d9c9ff;--white:#fff8f1}
-*{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;min-height:100vh;color:var(--white);font-family:Georgia,"Times New Roman",serif;background:radial-gradient(ellipse at 50% 0%,#39316c 0%,#19143e 42%,#0b0920 100%);overflow-x:hidden}
-#sky{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
-.star{position:absolute;width:2px;height:2px;background:#fff8d8;border-radius:50%;animation:twinkle 3s infinite ease-in-out}
-@keyframes twinkle{0%,100%{opacity:.2;transform:scale(.7)}50%{opacity:1;transform:scale(1.7)}}
-.moon{position:fixed;right:9%;top:8%;width:76px;height:76px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff9dc,#e8d5a0 60%,#a58a69);box-shadow:0 0 35px #f4d99a66,0 0 100px #b5a2ff33;opacity:.85}
-main{position:relative;z-index:1;width:min(760px,92vw);margin:auto;padding:35px 0 55px}
-.panel{display:none;text-align:center;min-height:78vh;align-items:center;justify-content:center;flex-direction:column;padding:28px 18px;animation:appear .7s ease both}
-.panel.active{display:flex}@keyframes appear{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
-.kicker{font:12px/1.5 system-ui,sans-serif;letter-spacing:.25em;text-transform:uppercase;color:var(--lav)}
-h1,h2{font-weight:normal;line-height:1.15;margin:15px 0;color:#fff4d9;text-shadow:0 0 22px #d8c3ff55}
-h1{font-size:clamp(38px,8vw,66px)}h2{font-size:clamp(30px,6vw,45px)}
-p{font-size:clamp(17px,3.8vw,21px);line-height:1.7;color:#eee7ff;max-width:590px;margin:12px auto}
-.small{font:13px/1.6 system-ui,sans-serif;color:#c5b9e8}.ornament{font-size:42px;margin:12px 0;filter:drop-shadow(0 0 16px #f5dca0aa)}
-button{border:1px solid #f4d99a99;background:linear-gradient(135deg,#7462b7,#3d326e);color:#fff8e9;border-radius:999px;padding:14px 23px;font:15px system-ui,sans-serif;cursor:pointer;margin:9px 5px;box-shadow:0 8px 30px #08051f88;transition:.2s}
-button:hover{transform:translateY(-2px);box-shadow:0 10px 35px #d7baff33}button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-.choices{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:18px auto;max-width:580px}
-.choices button{background:#211b4d;border-color:#b9a7ef77}.card{width:min(540px,100%);border:1px solid #e8d39b88;border-radius:26px;padding:25px 18px;background:linear-gradient(145deg,#ffffff0d,#ffffff05);box-shadow:inset 0 0 35px #c7b4ff0b,0 18px 60px #05031666;backdrop-filter:blur(8px)}
-.progress{display:flex;gap:7px;margin:20px auto}.progress i{width:32px;height:4px;border-radius:4px;background:#ffffff25}.progress i.done{background:var(--gold);box-shadow:0 0 12px #f4d99a99}
-#feedback{min-height:28px;color:var(--gold);font:14px system-ui,sans-serif}.envelope{font-size:78px;filter:drop-shadow(0 0 25px #f4d99a77);animation:float 3s ease-in-out infinite}@keyframes float{50%{transform:translateY(-10px)}}
-.memory-photo{display:block;width:min(100%,520px);max-height:62vh;object-fit:contain;margin:18px auto;border:1px solid #f4d99a99;border-radius:22px;padding:7px;background:linear-gradient(135deg,#f4d99a55,#b9a7ef33);box-shadow:0 15px 55px #05031699,0 0 35px #d8c3ff33}
-.memory-caption{font:13px/1.6 system-ui,sans-serif;color:#d9c9ff;letter-spacing:.04em}
-.letter{white-space:pre-line;text-align:left;background:#fff8e9;color:#43365a;border-radius:18px;padding:25px 22px;line-height:1.8;font-size:18px;max-width:560px;box-shadow:0 15px 50px #0005}
-.signature{text-align:right;margin-top:16px;color:#795e9b;font-style:italic}
-.spark{position:fixed;pointer-events:none;font-size:18px;animation:rise 1.5s ease-out forwards;z-index:5}@keyframes rise{to{transform:translateY(-110px) scale(0);opacity:0}}
-footer{text-align:center;color:#aa9fcf;font:12px system-ui,sans-serif;padding:15px}
-@media(max-width:480px){main{padding-top:18px}.panel{min-height:80vh;padding:22px 10px}.moon{width:52px;height:52px;right:7%;top:4%}.letter{font-size:16px}}
+:root{--cream:#fff8f1;--gold:#e8c98d}*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;color:var(--cream);font-family:Georgia,"Times New Roman",serif;background:radial-gradient(ellipse at 50% 0%,#59466b 0%,#30213f 48%,#171324 100%);overflow-x:hidden}
+#sky{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}.star{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff5d8;box-shadow:0 0 8px #fff2cc;animation:twinkle 3s ease-in-out infinite}
+@keyframes twinkle{0%,100%{opacity:.18;transform:scale(.7)}50%{opacity:1;transform:scale(1.7)}}
+.glow{position:fixed;width:220px;height:220px;border-radius:50%;filter:blur(70px);opacity:.2;pointer-events:none;background:#e8b8ce;top:15%;left:-110px}.glow.two{background:#d6c3ff;left:auto;right:-120px;top:55%}
+main{position:relative;z-index:1;width:min(760px,92vw);margin:auto;padding:28px 0 48px}.panel{display:none;min-height:86vh;padding:28px 18px;align-items:center;justify-content:center;flex-direction:column;text-align:center;animation:arrive .7s ease both}.panel.active{display:flex}
+@keyframes arrive{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.kicker{font:11px/1.6 system-ui,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#ead6e8}
+h1,h2{font-weight:normal;line-height:1.13;color:#fff4e9;text-shadow:0 0 24px #e6c6d855;margin:15px 0}h1{font-size:clamp(42px,9vw,76px)}h2{font-size:clamp(31px,6.5vw,48px)}
+p{font-size:clamp(17px,3.8vw,21px);line-height:1.75;color:#f3eaf1;max-width:590px;margin:12px auto}.small{font:13px/1.7 system-ui,sans-serif;color:#d9c9df}.symbol{font-size:48px;margin:12px 0;filter:drop-shadow(0 0 18px #f4d8b8aa)}
+button{border:1px solid #efd6b9aa;background:linear-gradient(135deg,#9a718f,#59466e);color:#fffaf4;border-radius:999px;padding:14px 24px;font:14px system-ui,sans-serif;cursor:pointer;margin:9px 5px;box-shadow:0 9px 28px #100a1c88;transition:transform .2s,box-shadow .2s}button:hover{transform:translateY(-2px);box-shadow:0 12px 34px #e4bfdc33}button:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+.photo{display:block;width:min(100%,540px);max-height:64vh;object-fit:contain;margin:20px auto 15px;padding:7px;border:1px solid #f1d8b7aa;border-radius:24px;background:linear-gradient(135deg,#fff7e522,#e8c9e822);box-shadow:0 18px 55px #09061599,0 0 34px #e7c7df22}.caption{font:12px/1.7 system-ui,sans-serif;color:#e3cfe0;letter-spacing:.04em}
+.paper{width:min(100%,570px);padding:clamp(22px,5vw,34px);border-radius:8px 24px 8px 24px;background:linear-gradient(145deg,#fffaf1,#f5e8e8);color:#49394d;text-align:left;line-height:1.85;font-size:17px;box-shadow:0 18px 60px #08051288;border:1px solid #fff5e0}.paper p{color:#49394d;font-size:17px;line-height:1.85;margin:0 0 14px}.sign{text-align:right;color:#86617d;font-style:italic;margin-top:22px}
+.final-heart{font-size:76px;filter:drop-shadow(0 0 25px #f1c7d7aa);animation:beat 2s ease-in-out infinite}@keyframes beat{50%{transform:scale(1.08)}}
+.spark{position:fixed;pointer-events:none;z-index:5;font-size:19px;animation:rise 1.7s ease-out forwards}@keyframes rise{to{transform:translateY(-130px) scale(.1) rotate(35deg);opacity:0}}
+footer{position:relative;z-index:1;text-align:center;padding:0 15px 22px;color:#c9b8cb;font:11px system-ui,sans-serif;letter-spacing:.04em}
+@media(max-width:480px){main{padding-top:12px}.panel{min-height:86vh;padding:20px 8px}.photo{max-height:58vh}.paper,.paper p{font-size:16px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
-</style>
-</head>
-<body>
-<div id="sky" aria-hidden="true"></div><div class="moon" aria-hidden="true"></div>
-<main>
-<section class="panel active" id="p0">
- <div class="kicker">маленькое чудо только для тебя</div><div class="ornament">✧ ✦ ✧</div>
- <h1>С днём рождения,<br>Альбина!</h1>
- <p>Сегодня даже звёзды светят чуть ярче — ведь у этого дня есть одна особенная причина.</p>
- <p class="small">Для начала прикоснись к волшебству…</p>
- <button onclick="go(1)">Открыть маленькую сказку ✨</button>
-</section>
-<section class="panel" id="p1">
- <div class="kicker">глава первая · звёздная тропа</div><div class="ornament">🌙</div><h2>Загадай желание</h2>
- <p>Говорят, если загадать желание под самым тихим небом, Вселенная обязательно услышит.</p>
- <p>Закрой на мгновение глаза, загадай что-то своё и нажми на звезду.</p>
- <button onclick="wish()">Зажечь звезду ⭐</button><div id="wishnote" class="small" aria-live="polite"></div>
- <button id="next1" hidden onclick="go(2)">Идём дальше</button>
-</section>
-<section class="panel" id="p2">
- <div class="kicker">глава вторая · три ключа</div><div class="ornament">🗝️</div><h2>Найди три ключа</h2>
- <p>У каждого ключа есть маленькая подсказка. Выбери то, что, по-твоему, лучше всего открывает дверь к счастью.</p>
- <div class="card"><p class="small" id="question-count">Ключ 1 из 3</p><p><b id="question-title">Что делает обычный день особенным?</b></p>
- <div class="choices" id="answer-choices"><button onclick="answer(0)">Тёплые объятия</button><button onclick="answer(1)">Большие подарки</button><button onclick="answer(2)">Идеальные планы</button></div><div id="feedback" aria-live="polite"></div></div>
- <div class="progress"><i id="d0"></i><i id="d1"></i><i id="d2"></i></div><button id="next2" hidden onclick="go(3)">Дверь открыта ✨</button>
-</section>
-<section class="panel" id="p3">
- <div class="kicker">глава третья · самый дорогой подарок</div><div class="ornament">🎁</div><h2>Мамино счастье</h2>
- <p>Есть подарки, которые невозможно купить. В них живёт самая чистая любовь.</p>
- <img class="memory-photo" src="son.jpg" alt="Наш сын с подарком для мамы" loading="eager">
- <div class="memory-caption">Маленькие ручки. Большая любовь. Самое важное поздравление.</div>
- <button onclick="go(4)">Продолжить нашу историю ❤️</button>
-</section>
-<section class="panel" id="p4">
- <div class="kicker">глава четвёртая · наша история</div><div class="ornament">💫</div><h2>Две дороги — одна история</h2>
- <img class="memory-photo" src="us.jpg" alt="Руслан и Альбина вместе" loading="eager">
- <p>Когда-то наши дороги встретились. И я благодарен судьбе за каждый день, в котором есть ты. Я бы снова выбрал эту дорогу — потому что на ней есть ты.</p>
- <div class="memory-caption">Наша история. И впереди ещё столько счастливых глав.</div>
- <button onclick="go(5)">Открыть моё письмо</button>
-</section>
-<section class="panel" id="p5">
- <div class="kicker">глава пятая · от всего сердца</div><div class="ornament">💖</div><h2>Письмо для тебя</h2>
- <div class="letter">Любимая Альбина!
-
-С днём рождения!
-
-Спасибо, что ты рядом. Спасибо за всё — за твою заботу, тепло, улыбки и за каждый день, который мы делим вместе.
-
-Я хочу, чтобы в твоей жизни было как можно больше поводов улыбаться, чтобы мечты находили дорогу к исполнению, а рядом всегда были любовь, спокойствие и люди, которым ты дорога.
-
-Пусть каждый новый год приносит тебе удивительные открытия, нежность, радость и маленькие чудеса.
-
-Ты — особенная. И я очень счастлив, что ты есть в моей жизни.
-
-<div class="signature">С любовью. Твой Руслан ❤️</div></div>
- <button onclick="go(6)">Ещё одно маленькое чудо</button>
-</section>
-<section class="panel" id="p6">
- <div class="kicker">и пусть волшебство продолжается</div><div class="ornament">🌌</div><h2>Твоё главное желание</h2>
- <p>Пусть сбывается не только то, о чём ты сегодня загадала, но и то, о чём пока даже не успела мечтать.</p>
- <p>С днём рождения, Альбина! Пусть впереди будет много счастливых глав нашей общей истории.</p>
- <div class="ornament">✦ ∞ ✦</div><p class="small" id="finalnote">Эта маленькая вселенная создана для тебя.</p>
- <button onclick="celebrate()">Устроить звёздный дождь ✨</button><button onclick="go(0)">Начать сказку сначала</button>
-</section>
-<footer>Маленькая вселенная, созданная Русланом с любовью специально для Альбины</footer>
-</main>
+</style></head><body>
+<div id="sky" aria-hidden="true"></div><div class="glow"></div><div class="glow two"></div><main>
+<section class="panel active" id="s0"><div class="kicker">маленькая сказка, созданная с любовью</div><div class="symbol">✧ ♡ ✧</div><h1>Мамино<br>волшебство</h1><p>Для Альбины — женщины, в чьих ладонях живёт столько тепла, что рядом с ней даже обычные дни становятся особенными.</p><p class="small">Сегодня эта история — только для тебя.</p><button onclick="show(1)">Прикоснуться к волшебству ✨</button></section>
+<section class="panel" id="s1"><div class="kicker">глава первая · секрет маминого волшебства</div><div class="symbol">🌙</div><h2>В чём оно?</h2><p>Волшебство не всегда прячется в сказочных замках и далёких галактиках.</p><p>Иногда оно умеет обнимать, успокаивать одним взглядом, находить силы в непростой день и превращать маленькие мгновения в самые дорогие воспоминания.</p><p>Такое волшебство есть у тебя, Альбина. И наша семья чувствует его каждый день.</p><button onclick="show(2)">Увидеть одно из чудес ❤️</button></section>
+<section class="panel" id="s2"><div class="kicker">глава вторая · самое искреннее признание</div><div class="symbol">🎁</div><h2>Для самой лучшей мамы</h2><p>Посмотри, кто приготовил для тебя особенное поздравление. В этом подарке — целый мир любви, который не измерить ни словами, ни самыми дорогими вещами.</p><img class="photo" src="son.jpg" alt="Наш сын с подарком для самой лучшей мамы"><div class="caption">От маленького человека — с огромной любовью.</div><button onclick="show(3)">А теперь — наша история</button></section>
+<section class="panel" id="s3"><div class="kicker">глава третья · однажды наши звёзды встретились</div><div class="symbol">✨</div><h2>Наша история</h2><p>Когда-то две дороги встретились и стали одной историей. Не всегда идеальной, зато настоящей. С радостями, заботами, смешными моментами и тем, что мы создали вместе.</p><img class="photo" src="us.jpg" alt="Руслан и Альбина вместе"><p>И если бы мне снова пришлось выбирать дорогу, я бы снова выбрал ту, на которой есть ты.</p><button onclick="show(4)">Прочитать самое важное</button></section>
+<section class="panel" id="s4"><div class="kicker">глава четвёртая · письмо от Руслана</div><div class="symbol">💌</div><h2>Любимая Альбина</h2><div class="paper"><p>С днём рождения, родная!</p><p>Спасибо, что ты рядом. Спасибо за нашу семью, за твоё тепло, заботу и за каждый день, который мы делим вместе.</p><p>Я хочу, чтобы ты чаще улыбалась, чувствовала себя любимой и никогда не забывала, насколько ты дорога нам.</p><p>Пусть у тебя всегда находятся силы на свои мечты, время на себя и поводы радоваться даже самым простым вещам. Пусть жизнь бережёт тебя, удивляет приятными моментами и дарит много счастливых дней.</p><p>Ты — важная часть нашего маленького мира. И я очень счастлив, что мы идём по жизни вместе.</p><div class="sign">С любовью. Твой Руслан ❤️</div></div><button onclick="show(5)">Открыть последнее чудо</button></section>
+<section class="panel" id="s5"><div class="kicker">и пусть волшебство никогда не заканчивается</div><div class="final-heart">♡</div><h2>С днём рождения,<br>любимая!</h2><p>Пусть каждый новый год твоей жизни будет добрее предыдущего. Пусть сбываются желания, рядом будут любимые люди, а в сердце всегда живёт ощущение, что ты нужна, важна и бесконечно любима.</p><p>Спасибо, что ты — наша мама. Спасибо, что ты — моя Альбина.</p><div class="symbol">✦ ∞ ✦</div><p class="small" id="ending">Это волшебство создано для тебя. Сегодня и каждый день.</p><button onclick="rain()">Пусть с неба посыплются звёзды ✨</button><button onclick="show(0)">Перечитать сказку</button></section>
+</main><footer>С любовью для Альбины · от Руслана и вашей маленькой вселенной</footer>
 <script>
-const sky=document.getElementById('sky');
-for(let i=0;i<95;i++){const s=document.createElement('span');s.className='star';s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.animationDelay=Math.random()*4+'s';s.style.animationDuration=2+Math.random()*4+'s';s.style.opacity=.2+Math.random()*.7;sky.appendChild(s)}
-function go(n){document.querySelectorAll('.panel').forEach((p,i)=>p.classList.toggle('active',i===n));window.scrollTo({top:0,behavior:'smooth'});sparkles(12)}
-function sparkles(count){for(let i=0;i<count;i++){const e=document.createElement('span');e.className='spark';e.textContent=['✦','✨','♡','✧'][Math.floor(Math.random()*4)];e.style.left=10+Math.random()*80+'vw';e.style.top=45+Math.random()*40+'vh';document.body.appendChild(e);setTimeout(()=>e.remove(),1600)}}
-function wish(){document.getElementById('wishnote').textContent='Звезда услышала твоё желание. Береги его — пусть оно найдёт дорогу к тебе. ✨';document.getElementById('next1').hidden=false;sparkles(35)}
-const riddles=[
- {q:'Что делает обычный день особенным?',a:['Тёплые объятия','Большие подарки','Идеальные планы'],good:0,reply:'Первый ключ — нежность. Самое важное часто живёт в простых объятиях. ❤️'},
- {q:'Что превращает дом в место, куда хочется возвращаться?',a:['Дорогая мебель','Любовь и забота','Идеальный порядок'],good:1,reply:'Второй ключ — забота. Именно она наполняет дом теплом. 🏡'},
- {q:'Что хочется пожелать человеку, которого любишь?',a:['Всегда быть идеальной','Никогда не ошибаться','Быть счастливой и любимой'],good:2,reply:'Третий ключ — счастье. Пусть его в твоей жизни будет без края. ✨'}
-];
-let keys=0;
-function answer(n){
- const f=document.getElementById('feedback'),q=riddles[keys];
- if(n!==q.good){f.textContent='Подумай ещё немного — здесь спрятан самый тёплый ответ. 💫';return}
- document.getElementById('d'+keys).classList.add('done');f.textContent=q.reply;keys++;
- if(keys===3){document.getElementById('question-count').textContent='Все три ключа найдены';document.getElementById('question-title').textContent='Ты открыла дверь к маленькому чуду!';document.getElementById('answer-choices').innerHTML='<span class="small">Нежность · забота · счастье</span>';document.getElementById('next2').hidden=false;sparkles(35);return}
- document.getElementById('question-count').textContent='Ключ '+(keys+1)+' из 3';
- document.getElementById('question-title').textContent=riddles[keys].q;
- document.getElementById('answer-choices').innerHTML=riddles[keys].a.map((v,i)=>'<button onclick="answer('+i+')">'+v+'</button>').join('');
-}
-function celebrate(){sparkles(100);document.getElementById('finalnote').textContent='Сотни звёзд — и каждая сегодня светит для тебя! ❤️'}
-</script>
-</body></html>
+const sky=document.getElementById('sky');for(let i=0;i<105;i++){const e=document.createElement('i');e.className='star';e.style.left=Math.random()*100+'%';e.style.top=Math.random()*100+'%';e.style.animationDelay=Math.random()*4+'s';e.style.animationDuration=(2+Math.random()*4)+'s';sky.appendChild(e)}
+function show(n){document.querySelectorAll('.panel').forEach((p,i)=>p.classList.toggle('active',i===n));window.scrollTo({top:0,behavior:'smooth'});if(n>0)shower(14)}
+function shower(count){for(let i=0;i<count;i++){const e=document.createElement('span');e.className='spark';e.textContent=['✦','✨','♡','✧','⋆'][Math.floor(Math.random()*5)];e.style.left=(5+Math.random()*90)+'vw';e.style.top=(45+Math.random()*45)+'vh';document.body.appendChild(e);setTimeout(()=>e.remove(),1800)}}
+function rain(){shower(100);document.getElementById('ending').textContent='Каждая звёздочка сегодня шепчет тебе одно и то же: мы тебя очень любим. ❤️'}
+</script></body></html>
