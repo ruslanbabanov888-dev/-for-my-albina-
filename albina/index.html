@@ -27,6 +27,8 @@ button:hover{transform:translateY(-2px);box-shadow:0 10px 35px #d7baff33}button:
 .choices button{background:#211b4d;border-color:#b9a7ef77}.card{width:min(540px,100%);border:1px solid #e8d39b88;border-radius:26px;padding:25px 18px;background:linear-gradient(145deg,#ffffff0d,#ffffff05);box-shadow:inset 0 0 35px #c7b4ff0b,0 18px 60px #05031666;backdrop-filter:blur(8px)}
 .progress{display:flex;gap:7px;margin:20px auto}.progress i{width:32px;height:4px;border-radius:4px;background:#ffffff25}.progress i.done{background:var(--gold);box-shadow:0 0 12px #f4d99a99}
 #feedback{min-height:28px;color:var(--gold);font:14px system-ui,sans-serif}.envelope{font-size:78px;filter:drop-shadow(0 0 25px #f4d99a77);animation:float 3s ease-in-out infinite}@keyframes float{50%{transform:translateY(-10px)}}
+.memory-photo{display:block;width:min(100%,520px);max-height:62vh;object-fit:contain;margin:18px auto;border:1px solid #f4d99a99;border-radius:22px;padding:7px;background:linear-gradient(135deg,#f4d99a55,#b9a7ef33);box-shadow:0 15px 55px #05031699,0 0 35px #d8c3ff33}
+.memory-caption{font:13px/1.6 system-ui,sans-serif;color:#d9c9ff;letter-spacing:.04em}
 .letter{white-space:pre-line;text-align:left;background:#fff8e9;color:#43365a;border-radius:18px;padding:25px 22px;line-height:1.8;font-size:18px;max-width:560px;box-shadow:0 15px 50px #0005}
 .signature{text-align:right;margin-top:16px;color:#795e9b;font-style:italic}
 .spark{position:fixed;pointer-events:none;font-size:18px;animation:rise 1.5s ease-out forwards;z-index:5}@keyframes rise{to{transform:translateY(-110px) scale(0);opacity:0}}
@@ -60,11 +62,22 @@ footer{text-align:center;color:#aa9fcf;font:12px system-ui,sans-serif;padding:15
  <div class="progress"><i id="d0"></i><i id="d1"></i><i id="d2"></i></div><button id="next2" hidden onclick="go(3)">Дверь открыта ✨</button>
 </section>
 <section class="panel" id="p3">
- <div class="kicker">глава третья · самое главное</div><div class="envelope">💌</div><h2>Письмо для тебя</h2>
- <p>За этой дверью нет сокровищ из золота. Здесь кое-что намного ценнее.</p><button onclick="go(4)">Прочитать письмо</button>
+ <div class="kicker">глава третья · самый дорогой подарок</div><div class="ornament">🎁</div><h2>Мамино счастье</h2>
+ <p>Есть подарки, которые невозможно купить. В них живёт самая чистая любовь.</p>
+ <img class="memory-photo" src="son.jpg" alt="Наш сын с подарком для мамы" loading="eager">
+ <div class="memory-caption">Маленькие ручки. Большая любовь. Самое важное поздравление.</div>
+ <button onclick="go(4)">Продолжить нашу историю ❤️</button>
 </section>
 <section class="panel" id="p4">
- <div class="kicker">от всего сердца</div><div class="ornament">💖</div><div class="letter">Любимая Альбина!
+ <div class="kicker">глава четвёртая · наша история</div><div class="ornament">💫</div><h2>Две дороги — одна история</h2>
+ <img class="memory-photo" src="us.jpg" alt="Руслан и Альбина вместе" loading="eager">
+ <p>Когда-то наши дороги встретились. И я благодарен судьбе за каждый день, в котором есть ты. Я бы снова выбрал эту дорогу — потому что на ней есть ты.</p>
+ <div class="memory-caption">Наша история. И впереди ещё столько счастливых глав.</div>
+ <button onclick="go(5)">Открыть моё письмо</button>
+</section>
+<section class="panel" id="p5">
+ <div class="kicker">глава пятая · от всего сердца</div><div class="ornament">💖</div><h2>Письмо для тебя</h2>
+ <div class="letter">Любимая Альбина!
 
 С днём рождения!
 
@@ -77,16 +90,16 @@ footer{text-align:center;color:#aa9fcf;font:12px system-ui,sans-serif;padding:15
 Ты — особенная. И я очень счастлив, что ты есть в моей жизни.
 
 <div class="signature">С любовью. Твой Руслан ❤️</div></div>
- <button onclick="go(5)">Ещё одно маленькое чудо</button>
+ <button onclick="go(6)">Ещё одно маленькое чудо</button>
 </section>
-<section class="panel" id="p5">
+<section class="panel" id="p6">
  <div class="kicker">и пусть волшебство продолжается</div><div class="ornament">🌌</div><h2>Твоё главное желание</h2>
  <p>Пусть сбывается не только то, о чём ты сегодня загадала, но и то, о чём пока даже не успела мечтать.</p>
  <p>С днём рождения, Альбина! Пусть впереди будет много счастливых глав нашей общей истории.</p>
  <div class="ornament">✦ ∞ ✦</div><p class="small" id="finalnote">Эта маленькая вселенная создана для тебя.</p>
  <button onclick="celebrate()">Устроить звёздный дождь ✨</button><button onclick="go(0)">Начать сказку сначала</button>
 </section>
-<footer>Маленькая вселенная, созданная с любовью специально для Альбины</footer>
+<footer>Маленькая вселенная, созданная Русланом с любовью специально для Альбины</footer>
 </main>
 <script>
 const sky=document.getElementById('sky');
