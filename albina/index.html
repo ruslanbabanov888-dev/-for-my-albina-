@@ -14,8 +14,6 @@ body{margin:0;min-height:100svh;color:var(--silver);font-family:Georgia,"Times N
 @keyframes twinkle{0%,100%{opacity:.15;transform:scale(.7)}50%{opacity:.95;transform:scale(1.6)}}
 .glow{position:fixed;width:250px;height:250px;border-radius:50%;filter:blur(85px);opacity:.14;pointer-events:none;background:#e8d2a0;top:15%;left:-150px}
 .glow.two{background:#a9c8ef;left:auto;right:-160px;top:58%}
-.topbar{position:relative;z-index:4;width:min(760px,94vw);margin:0 auto;padding:12px 4px 0;display:flex;justify-content:flex-end;align-items:center}
-.music{border:1px solid #c9d7e577;background:#0a1a34cc;color:#e8d9b8;border-radius:30px;padding:10px 14px;font:12px system-ui,sans-serif;letter-spacing:.03em;backdrop-filter:blur(8px)}
 main{position:relative;z-index:1;width:min(720px,94vw);margin:0 auto;padding:12px 0 30px}
 .book{position:relative;min-height:calc(100svh - 92px);display:flex;align-items:center;justify-content:center;padding:12px 0 22px}
 .panel{display:none;width:100%;min-height:min(790px,calc(100svh - 112px));padding:clamp(28px,6vw,54px) clamp(20px,6vw,52px);align-items:center;justify-content:center;flex-direction:column;text-align:center;position:relative;overflow:hidden;border:1px solid var(--line);border-radius:8px 22px 22px 8px;background:linear-gradient(112deg,#0b1b35f5,#102746f2 54%,#0a1b34f5);box-shadow:inset 9px 0 18px #020a1888,0 22px 65px #02091499,0 0 30px #e8d2a012}
@@ -42,13 +40,12 @@ button.secondary{background:#0b1b35;border-color:#c3d1e188;color:#e1e9f2}
 .wishbox.open{display:block;animation:pageIn .5s ease both}.wishbox textarea{width:100%;min-height:86px;resize:vertical;border:1px solid #b8c9db77;border-radius:10px;background:#0b1b35;color:#f2f0e8;padding:12px;font:15px/1.5 Georgia,serif}
 .wishbox p{font-size:15px}
 footer{position:relative;z-index:1;text-align:center;padding:0 15px 18px;color:#9eb0c5;font:10px system-ui,sans-serif;letter-spacing:.08em}
-@media(max-width:480px){.topbar{padding-top:8px}.book{min-height:calc(100svh - 78px);padding:8px 0 16px}.panel{min-height:calc(100svh - 100px);padding:34px 20px 30px}.photo{max-height:43svh}.paper,.paper p{font-size:15px}p{line-height:1.65}}
+@media(max-width:480px){.book{min-height:calc(100svh - 78px);padding:8px 0 16px}.panel{min-height:calc(100svh - 100px);padding:34px 20px 30px}.photo{max-height:43svh}.paper,.paper p{font-size:15px}p{line-height:1.65}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition:none!important}}
 </style>
 </head>
 <body>
 <div id="sky" aria-hidden="true"></div><div class="glow"></div><div class="glow two"></div>
-<div class="topbar"><button class="music" id="musicToggle" type="button" aria-pressed="false">♫ Включить музыку</button></div>
 <main><div class="book">
 <section class="panel active" id="s0"><div class="kicker">волшебная книга · для одной особенной женщины</div><div class="symbol">✧ ❖ ✧</div><h1>Мамино<br>волшебство</h1><p>Есть люди, рядом с которыми мир становится теплее. Эта маленькая книга — о тебе, Альбина, и о любви, которая живёт в нашей семье.</p><p class="small">Перелистни страницу. Сегодня каждая глава — для тебя.</p><button onclick="show(1)">Открыть книгу ✨</button></section>
 <section class="panel" id="s1"><div class="kicker">глава первая · тайна тепла</div><div class="symbol">☾</div><h2>В чём оно?</h2><p>Волшебство не всегда прячется в сказочных замках и далёких галактиках.</p><p>Иногда оно умеет обнимать, успокаивать одним взглядом, находить силы в непростой день и превращать маленькие мгновения в самые дорогие воспоминания.</p><p>Такое волшебство есть у тебя, Альбина. И наша семья чувствует его каждый день.</p><button onclick="show(2)">Следующая глава →</button></section>
@@ -64,12 +61,5 @@ function shower(count){for(let i=0;i<count;i++){const e=document.createElement('
 function rain(){shower(90);document.getElementById('ending').textContent='Каждая звёздочка сегодня шепчет тебе одно и то же: мы тебя очень любим. ❤️'}
 function openWish(){document.getElementById('wishbox').classList.add('open');document.getElementById('wishText').focus({preventScroll:true})}
 function sealWish(){const t=document.getElementById('wishText');document.getElementById('wishMessage').textContent=t.value.trim()?'Пусть твоё желание найдёт дорогу к исполнению. ✨':'Пусть самое сокровенное желание обязательно сбудется. ✨';t.value='';shower(55)}
-// Нежная оригинальная инструментальная атмосфера синтезируется на устройстве; ничего не загружается и не записывается.
-let audioCtx=null,master=null,musicTimer=null,musicOn=false,step=0;
-const notes=[261.63,329.63,392.00,493.88,392.00,329.63,293.66,349.23,440.00,523.25,440.00,349.23];
-function playNote(freq,when,duration,volume,type){const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();osc.type=type||'sine';osc.frequency.setValueAtTime(freq,when);gain.gain.setValueAtTime(.0001,when);gain.gain.exponentialRampToValueAtTime(volume,when+.16);gain.gain.exponentialRampToValueAtTime(.0001,when+duration);osc.connect(gain);gain.connect(master);osc.start(when);osc.stop(when+duration+.03)}
-function musicTick(){if(!musicOn)return;const now=audioCtx.currentTime;const f=notes[step%notes.length];playNote(f,now,2.7,.035,'sine');if(step%3===0)playNote(f/2,now,4,.018,'triangle');if(step%2===0)playNote(f*2,now+.22,1.8,.009,'sine');step++}
-async function toggleMusic(){const b=document.getElementById('musicToggle');if(!musicOn){try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();await audioCtx.resume();master=master||audioCtx.createGain();master.gain.value=.65;master.connect(audioCtx.destination);musicOn=true;musicTick();musicTimer=setInterval(musicTick,1900);b.textContent='♫ Выключить музыку';b.setAttribute('aria-pressed','true')}catch(e){b.textContent='Музыка недоступна'}}else{musicOn=false;clearInterval(musicTimer);if(master)master.gain.setTargetAtTime(.0001,audioCtx.currentTime,.12);b.textContent='♫ Включить музыку';b.setAttribute('aria-pressed','false')}}
-document.getElementById('musicToggle').addEventListener('click',toggleMusic);
 </script>
 </body></html>
